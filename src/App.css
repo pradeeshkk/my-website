@@ -1,0 +1,152 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #dc2626, #38bdf8);
+  min-height: 100vh;
+}
+
+.home-container,
+.form-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.home-card,
+.form-card,
+.details-card {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  color: #dc2626;
+  margin-bottom: 12px;
+}
+
+h2 {
+  color: #0284c7;
+}
+
+p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.home-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.register-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.register-btn:hover {
+  background: #b91c1c;
+}
+
+.login-btn {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.login-btn:hover {
+  background: #0284c7;
+  color: white;
+}
+
+.form-card input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.form-card input:focus {
+  border: 2px solid #38bdf8;
+}
+
+.form-card form button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.link {
+  color: #0284c7;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: #dc2626;
+  text-decoration: underline;
+}
+
+.details-card {
+  max-width: 500px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #bae6fd;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.detail-row strong {
+  color: #dc2626;
+}
+
+.detail-row span {
+  color: #0369a1;
+}
+
+.details-card button {
+  margin-top: 25px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .home-buttons {
+    flex-direction: column;
+  }
+
+  .home-card,
+  .form-card,
+  .details-card {
+    padding: 30px 20px;
+  }
+}
