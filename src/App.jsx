@@ -1,8 +1,8 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./home";
+import Home from "./Home";
 import Registration from "./Registration";
-import Login from "./Login";
+import Login from "./login";
 import Details from "./Details";
 import "./App.css";
 
