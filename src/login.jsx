@@ -1,71 +1,55 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 function Login() {
   const navigate = useNavigate();
+  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const handleChange = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+  };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setLoading(true);
 
-    const users = JSON.parse(
-      localStorage.getItem("registeredUsers") || "[]"
-    );
+    try {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Login failed.');
 
-    const user = users.find(
-      (u) =>
-        u.email === email.trim().toLowerCase() &&
-        u.password === password
-    );
-
-    if (user) {
-      localStorage.setItem("currentUserEmail", user.email);
-      navigate("/details");
-    } else {
-      alert("Invalid email or password!");
+      localStorage.setItem('authToken', data.token);
+      navigate('/details');
+    } catch (requestError) {
+      setError(requestError.message || 'Cannot connect to the server.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="form-container">
       <div className="form-card">
-        <h1>Welcome Back!</h1>
-        <p>Login to your account</p>
-
-        <form onSubmit={handleLogin}>
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          <button type="submit" className="login-btn">
-            Login
+        <h1>Login</h1>
+        <p>Enter your account details</p>
+        {error && <p role="alert" style={{ color: '#dc2626' }}>{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <input type="email" name="email" placeholder="Email Address" value={formData.email} onChange={handleChange} required />
+          <input type="password" name="password" placeholder="Password" value={formData.password} onChange={handleChange} required />
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-
-        <p>
-          Don't have an account?{" "}
-          <span
-            className="link"
-            onClick={() => navigate("/register")}
-          >
-            Register Here
-          </span>
-        </p>
+        <p>New here? <button type="button" className="link" onClick={() => navigate('/register')}>Create an account</button></p>
       </div>
     </div>
   );
